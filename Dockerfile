@@ -41,6 +41,11 @@ USER node
 COPY --chown=node:node ./ /app/src/addons/${ADDON_PATH}/
 
 RUN /setupAddon
+# volto-eea-website-theme 6 depends on volto-subsites through a GitHub commit,
+# which yarn cannot pack in this image; npm 5.0.1 contains that commit.
+# Remove when moving to the pnpm (Volto 19) template, or once the theme
+# depends on volto-subsites from npm again.
+RUN cd /app && npm pkg set resolutions.volto-subsites=5.0.1
 RUN yarn add jest-junit
 RUN yarn install
 
